@@ -1,0 +1,49 @@
+﻿@using System.Globalization
+
+<div class="card shadow-sm mb-3">
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-start">
+            <div>
+                <a href="@ProblemUrl"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="fw-semibold text-decoration-none">
+                    @Submission.Title
+                </a>
+            </div>
+
+            <span class="badge @StatusBadgeClass">
+                @Submission.StatusDisplay
+            </span>
+        </div>
+
+        <div class="d-flex justify-content-between mt-2 text-muted small">
+            <span>
+                <i class="bi bi-code-slash me-1"></i>
+                @Submission.Lang.ToUpperInvariant()
+            </span>
+
+            <span>
+                <i class="bi bi-calendar3 me-1"></i>
+                @SubmittedAt.ToString("MMM dd, yyyy", CultureInfo.InvariantCulture)
+            </span>
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public AcceptedSubmission Submission { get; set; } = default!;
+
+    private string ProblemUrl =>
+        $"https://leetcode.com/problems/{Submission.TitleSlug}";
+
+    private DateTime SubmittedAt =>
+        DateTimeOffset.FromUnixTimeSeconds(long.Parse(Submission.Timestamp))
+            .LocalDateTime;
+
+    private string StatusBadgeClass =>
+        Submission.StatusDisplay == "Accepted"
+            ? "bg-success"
+            : "bg-secondary";
+}

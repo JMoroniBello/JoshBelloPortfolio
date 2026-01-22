@@ -1,0 +1,67 @@
+﻿<section id="Skills" class="my-5 text-center">
+    <h3 class="mb-4 border-bottom border-primary pb-2">Skills & Achievements</h3>
+
+    <div class="justify-content-center g-4">
+
+        @foreach (var skillSection in SkillSections)
+        {
+            <div class="row mx-auto mb-4">
+                <div class="card h-100 shadow-sm bg-body text-body p-3">
+                    <!-- Section Icon (optional: first skill icon or a generic icon) -->
+                    <i class="bi bi-lightning-charge-fill text-primary-gradient display-5 mb-2"></i>
+                    <h5 class="card-title mb-3">@skillSection.Title</h5>
+
+                    <div class="d-flex flex-wrap justify-content-center gap-4">
+                        @foreach (var skill in skillSection.Skills)
+                        {
+                            <div class="text-center" style="min-width:100px;">
+                                <i class="bi @skill.Icon text-primary-gradient fs-2"></i>
+                                <div class="small mt-1">@skill.Label</div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+
+    </div>
+</section>
+
+
+
+@code {
+    private record Skill(string Icon, string Label);
+    private record SkillSection(string Title, List<Skill> Skills);
+
+    private List<SkillSection> SkillSections = new()
+    {
+        new SkillSection(
+            "Proficient In",
+            new List<Skill>
+            {
+                new Skill("bi-code-slash", "C#, .NET, Blazor"),
+                new Skill("bi-database-fill", "SQL"),
+                new Skill("bi-cloud-fill", "AWS"),
+                new Skill("bi-diagram-3-fill", "Database Design & ERDs")
+            }
+        ),
+        new SkillSection(
+            "Experienced With",
+            new List<Skill>
+            {
+                new Skill("bi-code-slash", "Python, Pandas, Django"),
+                new Skill("bi-github", "GitHub Actions, YAML"),
+                new Skill("bi-code-slash", "React, JavaScript, Node"),
+                new Skill("bi-palette-fill", "CSS"),
+                new Skill("bi-terminal-fill", "Linux")
+            }
+        ),
+        new SkillSection(
+            "Achievements",
+            new List<Skill>
+            {
+                new Skill("bi-award-fill", "Eagle Scout Award")
+            }
+        )
+    };
+}

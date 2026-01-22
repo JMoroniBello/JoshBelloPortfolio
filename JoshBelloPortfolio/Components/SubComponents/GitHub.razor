@@ -1,0 +1,49 @@
+﻿@inject IGitHubService GitHubService
+
+<section id="GitHub" class="my-5">
+    <h3 class="mb-4 border-bottom border-primary pb-2 text-center">GitHub Repositories</h3>
+
+    @if (Repos == null)
+    {
+        <div class="text-center text-muted">Loading...</div>
+    }
+    else if (!Repos.Any())
+    {
+        <div class="text-center text-muted">No repositories found.</div>
+    }
+    else
+    {
+        <div class="row row-cols-1 row-cols-md-2 g-4">
+            @foreach (var repo in Repos)
+            {
+                <div class="col">
+                    <div class="card h-100 shadow-sm bg-body text-body p-3">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <a href="@repo.Html_Url" target="_blank" class="fw-bold text-primary-gradient fs-5">
+                                @repo.Name
+                            </a>
+                           @*  <span class="badge bg-primary">@repo.Stargazers_Count <i class="bi bi-star-fill"></i></span> *@
+                        </div>
+                        @if (!string.IsNullOrWhiteSpace(repo.Description))
+                        {
+                            <p class="text-muted mb-2">@repo.Description</p>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(repo.Language))
+                        {
+                            <span class="badge bg-secondary">@repo.Language</span>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</section>
+
+@code {
+    private List<Repo> Repos = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        Repos = await GitHubService.GetUserReposAsync();
+    }
+}

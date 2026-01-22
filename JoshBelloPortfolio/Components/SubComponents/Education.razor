@@ -1,0 +1,78 @@
+﻿<section id="Education" class="mb-5">
+    <h3 class="mb-4 border-bottom border-primary pb-2 text-center">Education</h3>
+
+    <div class="row justify-content-center g-4">
+        @foreach (var edu in EducationList)
+        {
+            <div class="row mb-3">
+                <div class="card shadow-sm bg-body text-body p-3 w-100">
+                    <div class="d-flex gap-3 align-items-start mb-2">
+                        <i class="bi @edu.Icon text-primary-gradient fs-2"></i>
+                        <div class="flex-grow-1">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <strong>@edu.Degree</strong>
+                                <span class="text-muted">@edu.DateRange</span>
+                            </div>
+                            <div class="text-muted mb-2">@edu.School</div>
+                        </div>
+                        @if (edu.GPA != null)
+                        {
+                            <span class="badge bg-success align-self-start">GPA @edu.GPA</span>
+                        }
+                    </div>
+
+                    @if (edu.Notes.Any())
+                    {
+                        <ul class="mb-0">
+                            @foreach (var note in edu.Notes)
+                            {
+                                <li>@note</li>
+                            }
+                        </ul>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+@code {
+    private class eduPoints
+    {
+        public string Degree { get; set; } = "";
+        public string School { get; set; } = "";
+        public string DateRange { get; set; } = "";
+        public string Icon { get; set; } = "bi-mortarboard-fill"; // default degree icon
+        public string? GPA { get; set; }
+        public List<string> Notes { get; set; } = new();
+    }
+
+    private List<eduPoints> EducationList = new()
+    {
+        new eduPoints
+        {
+            Degree = "Master of Information Systems Management",
+            School = "Brigham Young University – Marriott School of Business",
+            DateRange = "Aug 2025 – Apr 2026",
+            GPA = "3.7",
+            Notes = new List<string>
+            {
+                "Double emphasis – Software Development & Data Engineering"
+            }
+        },
+        new eduPoints
+        {
+            Degree = "Bachelor of Science, Information Systems",
+            School = "Brigham Young University – Marriott School of Business",
+            DateRange = "Aug 2021 – Apr 2025",
+            GPA = "3.73"
+        },
+        new eduPoints
+        {
+            Degree = "General Studies",
+            School = "Utah Valley University",
+            DateRange = "Aug 2020 – May 2021",
+            GPA = "4.00"
+        }
+    };
+}

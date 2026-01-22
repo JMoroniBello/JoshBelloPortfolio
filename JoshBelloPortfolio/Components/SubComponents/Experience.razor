@@ -1,0 +1,102 @@
+﻿<section id="Experience" class="my-5 text-center">
+    <h3 class="mb-4 border-bottom border-primary pb-2 text-center">Experience</h3>
+
+    <div class="row justify-content-center g-4">
+    @foreach (var exp in Experiences)
+    {
+        <div class="row mb-3">
+            <div class="card shadow-sm bg-body text-body p-3">
+                <div class="d-flex gap-3 align-items-start">
+                    @if (!string.IsNullOrEmpty(exp.ImageUrl))
+                    {
+                        <img src="@exp.ImageUrl" alt="@exp.Title" class="img-fluid" style="max-width:80px; object-fit:contain;" />
+                    }
+
+                    <div class="flex-grow-1">
+                        <div class="d-flex justify-content-between">
+                            <strong>@exp.Title</strong>
+                            <span class="text-muted">@exp.DateRange</span>
+                        </div>
+                        <div class="text-muted mb-2">@exp.CompanyLocation</div>
+
+                        <ul class="mb-0">
+                            @foreach (var desc in exp.Responsibilities)
+                            {
+                                <li>@desc</li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    </div>
+</section>
+@code {
+    private class xpPoint
+    {
+        public string Title { get; set; } = "";
+        public string CompanyLocation { get; set; } = "";
+        public string DateRange { get; set; } = "";
+        public string ImageUrl { get; set; } = ""; // optional
+        public List<string> Responsibilities { get; set; } = new();
+    }
+
+    private List<xpPoint> Experiences = new()
+    {
+        new xpPoint
+        {
+            Title = "Lead .NET Developer",
+            CompanyLocation = "BYU – Housing · Provo, UT",
+            DateRange = "Jan 2024 – Present",
+            ImageUrl = "https://cdn.wallpapersafari.com/87/64/7TYJLx.jpg",
+            Responsibilities = new List<string>
+            {
+                "Prevented 500+ customer complaint calls by restructuring foundational contracting processes",
+                "Saved 50+ hours of administrative work by automating business processes",
+                "Increased team output by 30% through mentoring and workflow improvements",
+                "Proposed and implemented AWS hosting infrastructure to eliminate outages"
+            }
+        },
+        new xpPoint
+        {
+            Title = ".NET Developer / Business Consultant",
+            CompanyLocation = "Llames Marketing · Provo, UT",
+            DateRange = "Jul 2023 – Oct 2023",
+            ImageUrl = "https://media.licdn.com/dms/image/v2/D560BAQFHfABOdWcNMw/company-logo_200_200/company-logo_200_200/0/1688446208224?e=1770854400&v=beta&t=Cdr2Qc8ZT7SBJTwejFcj5EOwoV_G3KkoSkQRF0C0EwQ",
+            Responsibilities = new List<string>
+            {
+                "Increased customer acquisition by 20% through UI redesign and SEO improvements",
+                "Built 10+ administrative tools enabling business expansion",
+                "Took on 15% of managerial responsibilities to reduce leadership load"
+            }
+        },
+        new xpPoint
+        {
+            Title = "Integration & QA Specialist",
+            CompanyLocation = "BYU – Workday Integration",
+            DateRange = "Dec 2022 – Jul 2023",
+            ImageUrl = "https://cdn.wallpapersafari.com/87/64/7TYJLx.jpg",
+            Responsibilities = new List<string>
+            {
+                "Prevented failures in 5+ applications by identifying logic and API issues",
+                "Authored technical documentation for 10+ data integrations",
+                "Prevented critical data loss in major SQL migration scripts"
+            }
+        },
+        new xpPoint
+        {
+            Title = "Volunteer Representative",
+            CompanyLocation = "Asunción, Paraguay",
+            DateRange = "Jul 2018 – Mar 2020",
+            ImageUrl = "https://www.byustore.com/site/product_images/1100101+Paraguay+Asuncion+North+Mission+Coin_main-1.jpg?resizeid=2&resizeh=1200&resizew=1200",
+            Responsibilities = new List<string>
+            {
+                "Improved organizational effectiveness by 15% through data-driven training",
+                "Coordinated emergency evacuation of 100+ volunteers during COVID",
+                "Performed weekly humanitarian service projects"
+            }
+        }
+    };
+}

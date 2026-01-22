@@ -1,0 +1,34 @@
+﻿@using JoshBelloPortfolio.Components.SubComponents
+@inject ILeetCodeService leetCodeService;
+
+<section id="LeetCode">
+    <h3 class="mb-4 border-bottom border-primary pb-2 text-center">LeetCode</h3>
+@if (submissionResponse != null)
+{
+
+    @foreach (var submission in submissionResponse.Submission)
+    {
+        <LeetCodeSubmission Submission="submission"></LeetCodeSubmission>
+    }
+}
+else
+{
+    <div>Loading ...</div>
+}
+
+
+</section>
+
+@code {
+    private AcceptedSubmissionResponse? submissionResponse { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        submissionResponse = await leetCodeService.GetAcceptedSubmissionsAsync();
+
+        await base.OnInitializedAsync();
+    }
+
+
+
+}
